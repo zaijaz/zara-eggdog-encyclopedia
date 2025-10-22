@@ -23,10 +23,17 @@ async function fetchBreedList() {
   try {
     const response = await fetch(`${API_URL}/breeds`);
     const breeds = await response.json();
-    const list = breeds
-      .slice(0, 10)
-      .map((b) => `<li>${b.name}</li>`)
-      .join("");
+    const randomBreeds = [];
+    while (randomBreeds.length < 10) {
+      const randomIndex = Math.floor(Math.random() * breeds.length);
+      const breed = breeds[randomIndex];
+      if (!randomBreeds.includes(breed)) {
+        randomBreeds.push(breed);
+      }
+    }
+
+    const list = randomBreeds.map((b) => `<li>${b.name}</li>`).join("");
+
     content.innerHTML = `
       <h2>Top Eggdog Breeds</h2>
       <ul>${list}</ul>
